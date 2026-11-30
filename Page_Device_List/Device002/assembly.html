@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>組み立て</title>
+<title>組み立て手順</title>
 
 <style>
 * {
@@ -13,149 +13,228 @@
 
 body {
     margin: 0;
-    padding: 30px 10px;
-    background: #000;
-    color: #fff;
-    font-family: "Yu Mincho", "Noto Serif JP", serif;
+    padding: 6px;
+    background: #000000;
+    color: #FFFFFF;
+    font-family: "Yu Mincho", "游明朝", serif;
+    font-size: 13px;
 }
 
 .container {
-    max-width: 640px;
+    width: 100%;
+    max-width: 850px;
     margin: 0 auto;
 }
 
-/* 必要なもの */
-.parts {
-    width: 257px;
-    margin: 5px auto;
-    padding: 6px;
-    border: 2px solid #fff;
-    border-radius: 7px;
-}
-
-.parts h2 {
-    font-size: 20px;
-    font-weight: normal;
-    margin: 0;
-}
-
-.parts ul {
-    font-size: 12px;
-    padding-left: 14px;
-    margin: 0;
-}
-
-/* ダウンロード */
+/* 別途必要なもの・ダウンロード */
 .download-area {
-    text-align: center;
-    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
 }
 
-.download-text {
-    font-size: 11px;
-    margin: 5px 0;
+.required {
+    width: 47%;
+    min-height: 114px;
+    padding: 7px;
+    border: 1px solid #AAAAAA;
+    border-radius: 3px;
+    color: #FFFFFF;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.required h3 {
+    margin: 0 0 5px;
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.required p {
+    margin: 1px 0;
+    color: #FFFFFF;
+}
+
+.warning {
+    color: #FF3333 !important;
+}
+
+.download-info {
+    flex: 1;
+    text-align: center;
+    font-size: 10px;
 }
 
 .download-button {
     display: inline-block;
-    padding: 5px 12px;
-    background: #00aaff;
-    color: #fff;
+    padding: 5px 13px;
+    background: #00AEEF;
+    border: 1px solid #55CCFF;
+    border-radius: 4px;
+    color: #FFFFFF;
     text-decoration: none;
-    border: 1px solid #fff;
-    border-radius: 5px;
-    font-size: 14px;
+    font-size: 12px;
 }
 
 .download-button:hover {
-    opacity: 0.75;
+    background: #008BC0;
 }
 
-/* 見出し */
-h1 {
-    text-align: center;
-    font-size: 22px;
-    font-weight: normal;
-    margin: 25px 0 8px;
-}
-
-/* はんだ付け手順 */
+/* 手順 */
 .step {
     display: flex;
     align-items: flex-start;
     gap: 8px;
-    margin: 8px 0 12px;
+    margin-bottom: 10px;
 }
 
-.step img {
-    width: 38%;
-    max-width: 240px;
-    aspect-ratio: 1 / 1;
-    object-fit: contain;
-    border: 2px solid #fff;
-    border-radius: 6px;
-    flex-shrink: 0;
-}
-
-/* 説明文 */
-.step-description {
-    flex: 1;
-    font-size: 13px;
-    line-height: 1.4;
-    padding-top: 8px;
-}
-
-/* インサートナット */
-.insert-section {
-    margin-top: 38px;
-}
-
-.insert-section h2 {
-    text-align: center;
-    font-size: 19px;
-    font-weight: normal;
-    margin: 0 0 22px;
-}
-
-.insert-image {
+.step-image {
     display: block;
-    width: 210px;
-    max-width: 100%;
+    width: 47%;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    object-fit: contain;
+    border: 1px solid #AAAAAA;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+.step-text {
+    flex: 1;
+    min-width: 0;
+    padding-top: 1px;
+    color: #FFFFFF;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.step-text p {
+    margin: 2px 0;
+}
+
+/* セクション見出し */
+.section-title {
+    margin: 45px 0 10px;
+    color: #FFFFFF;
+    font-size: 13px;
+}
+
+/* 画像2枚 */
+.image-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 0 7px;
+}
+
+.image-gallery img {
+    display: block;
+    width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: contain;
-    border: 2px solid #fff;
-    border-radius: 6px;
-    margin-left: 4px;
+    border: 1px solid #AAAAAA;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+/* 動画 */
+.video-area {
+    width: 48%;
+    margin: 10px 0 30px;
+}
+
+.video-area video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #000000;
+    border: 1px solid #AAAAAA;
+    border-radius: 3px;
+}
+
+/* 画像拡大 */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.95);
+}
+
+.lightbox.active {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #FFFFFF;
+    font-size: 36px;
+    cursor: pointer;
 }
 
 /* 戻るボタン */
 .back-area {
+    margin: 30px 0 10px;
     text-align: center;
-    margin: 20px 0 10px;
 }
 
 .back-button {
     display: inline-block;
-    padding: 8px 18px;
-    background: #fff;
-    color: #000;
+    padding: 5px 24px;
+    border: 1px solid #FFFFFF;
+    border-radius: 4px;
+    color: #FFFFFF;
+    font-size: 22px;
     text-decoration: none;
-    border-radius: 6px;
-    font-size: 19px;
 }
 
 .back-button:hover {
-    background: #ddd;
+    background: #333333;
 }
 
 /* スマートフォン */
-@media (max-width: 480px) {
-    .step-description {
-        font-size: 12px;
+@media (max-width: 500px) {
+    body {
+        padding: 6px;
     }
 
-    .insert-image {
-        width: 210px;
+    .step {
+        gap: 7px;
+        margin-bottom: 10px;
+    }
+
+    .step-image {
+        width: 47%;
+    }
+
+    .step-text {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .required {
+        width: 47%;
+    }
+
+    .video-area {
+        width: 48%;
     }
 }
 </style>
@@ -165,113 +244,314 @@ h1 {
 
 <div class="container">
 
-    <!-- 必要なもの -->
-    <div class="parts">
-        <h2>組み立てに別途必要なもの</h2>
-        <ul>
-            <li>ESP32-S3-WROOM-1-N16R8</li>
-            <li>筐体</li>
-            <li>単3電池（アルカリ・ニッケル水素）</li>
-        </ul>
-    </div>
-
-    <!-- ダウンロード -->
+    <!-- 別途必要なもの -->
     <div class="download-area">
-        <p class="download-text">
-            筐体の3Dデータはこちらからダウンロードしてください。
-        </p>
-        <a href="files/STL.zip" class="download-button" download>
-            ダウンロード
-        </a>
-    </div>
 
-    <!-- はんだ付け -->
-    <h1>はんだ付け</h1>
+        <div class="required">
+            <h3>別途必要なもの</h3>
 
-    <div class="step">
-        <img src="../../images/Page_Device_List/Device002/assembly/assembly01.jpg" alt="はんだ付け1">
-        <div class="step-description">
-            メインボードの裏面からはんだ付けを始めます。
-            <br>・ESP32 x1
-            <br>・ロータリーエンコーダー x1
-            <br>・静音タクトスイッチ x1
-            <br>・横向きタクトスイッチ x1
+            <!-- 必要なもの -->
+            <p>・Seeed Studio XIAO ESP32S3</p>
+            <p>・筐体</p>
+            <p>・14500形リチウムイオン電池</p>
+
+            <!-- 注意事項 -->
+            <p class="warning">
+                ※3.7V・保護回路付きのもの
+            </p>
+            <p class="warning">
+                ※電池サイズ50.5x14.5
+            </p>
+
+            <p>またはリポバッテリー</p>
+
+            <p class="warning">
+                ※28x50x13に収まるもの
+            </p>
+
         </div>
-    </div>
 
-    <div class="step">
-        <img src="../../images/Page_Device_List/Device002/assembly/assembly02.jpg" alt="はんだ付け2">
-        <div class="step-description">
-            表面に静音タクトスイッチをはんだ付けします。
-            <br>・静音タクトスイッチ x7
+        <div class="download-info">
+            <p>筐体の3Dデータはこちらからダウンロードしてください。</p>
+
+            <a href="files/STL.zip"
+               class="download-button"
+               download>
+                ダウンロード
+            </a>
         </div>
+
     </div>
 
+
+    <!-- 手順1 -->
     <div class="step">
-        <img src="../../images/Page_Device_List/Device002/assembly/assembly03.jpg" alt="はんだ付け3">
-        <div class="step-description">
+
+        <img src="../../images/Page_Device_List/Device002/assembly/assembly01.jpg"
+             class="step-image"
+             alt="手順1">
+
+        <div class="step-text">
+            メイン基板の裏面からはんだ付けを始めます。
+
+            <p>・ロータリーエンコーダー ×1</p>
+            <p>・静音タクトスイッチ ×1</p>
+            <p>・横向きタクトスイッチ x1</p>
+        </div>
+
+    </div>
+
+
+    <!-- 手順2 -->
+    <div class="step">
+
+        <img src="../../images/Page_Device_List/Device002/assembly/assembly02.jpg"
+             class="step-image"
+             alt="手順2">
+
+        <div class="step-text">
+            <p>表面にしESP32と静音タクトスイッチを</p>
+            <p>はんだ付けします。</p>
+
+            <p>・ESP32 ×1</p>
+            <p>・静音タクトスイッチ ×7</p>
+        </div>
+
+    </div>
+
+
+    <!-- 手順3 -->
+    <div class="step">
+
+        <img src="../../images/Page_Device_List/Device002/assembly/assembly03.jpg"
+             class="step-image"
+             alt="手順3">
+
+        <div class="step-text">
             裏面にピンヘッダーをはんだ付けします。
-            <br>・ピンヘッダー x1
+
+            <p>・ピンヘッダー ×1</p>
+
+            <p>
+                BATの背面パッド２つをはんだ付けします。
+            </p>
         </div>
+
     </div>
 
+
+    <!-- 手順4 -->
     <div class="step">
-        <img src="../../images/Page_Device_List/Device002/assembly/assembly04.jpg" alt="はんだ付け4">
-        <div class="step-description">
-            表面に中空ロータリーエンコーダーを
-            はんだ付けします。
-            <br>・中空ロータリーエンコーダー x1
+
+        <img src="../../images/Page_Device_List/Device002/assembly/assembly04.jpg"
+             class="step-image"
+             alt="手順4">
+
+        <div class="step-text">
+            <p>表面に中空ロータリーエンコーダーを</p>
+            <p>はんだ付けします。</p>
+
+            <p>・中空ロータリーエンコーダー ×1</p>
         </div>
+
     </div>
 
+
+    <!-- 手順5 -->
     <div class="step">
-        <img src="../../images/Page_Device_List/Device002/assembly/assembly05.jpg" alt="はんだ付け5">
-        <div class="step-description">
+
+        <img src="../../images/Page_Device_List/Device002/assembly/assembly05.jpg"
+             class="step-image"
+             alt="手順5">
+
+        <div class="step-text">
             サイドボードにはんだ付けします。
-            <br>裏表に注意してください。
-            <br>背高タクトスイッチの足が長いので切断してください。
-            <br>・横向きタクトスイッチ x2
-            <br>・背高タクトスイッチ x1
+
+            <p>裏表に注意してください。</p>
+
+            <p>背高タクトスイッチの足が長いので</p>
+            <p>切断してください。</p>
+
+            <p>・横向きタクトスイッチ ×2</p>
+            <p>・背高タクトスイッチ ×1</p>
         </div>
+
     </div>
 
+
+    <!-- 手順6 -->
     <div class="step">
-        <img src="../../images/Page_Device_List/Device002/assembly/assembly06.jpg" alt="はんだ付け6">
-        <div class="step-description">
-            ホイールを先に取り付けボード同士を繋げます。<br>
-            塗装のためホイールがはまらないことがあります。<br>カッターなどで少し削ってください。
-            <br>・ホイール x1
+
+        <img src="../../images/Page_Device_List/Device002/assembly/assembly06.jpg"
+             class="step-image"
+             alt="手順6">
+
+        <div class="step-text">
+            ホイールを先に取り付けボード同士を繋げます。
+
+            <p>塗装のためホイールがはまらないことがあります。</p>
+
+            <p>カッターなどで少し削ってください。</p>
+
+            <p>・ホイール ×1</p>
         </div>
+
     </div>
 
+
+    <!-- 手順7 -->
     <div class="step">
-        <img src="../../images/Page_Device_List/Device002/assembly/assembly07.jpg" alt="はんだ付け7">
-        <div class="step-description">
-            電池ホルダーをはんだ付けします。
-            <br>ホルダーの間に絶縁テープを貼ります。
-            <br>・電池ホルダー x4
+
+        <img src="../../images/Page_Device_List/Device002/assembly/assembly07.jpg"
+             class="step-image"
+             alt="手順7">
+
+        <div class="step-text">
+            電池ホルダーを取り付けます。
+
+            <p>・電池ホルダー ×2</p>
+            <p>リポバッテリーを付ける場合は</p>
+            <p>電池ホルダーは必要ありません。</p>
+            <p>電池の極性に注意して</p>
+            <p>取り付けてください。</p>
+
         </div>
+
     </div>
+
 
     <!-- インサートナット埋め込み -->
-    <div class="insert-section">
+    <div class="section-title">
+        インサートナット埋め込み
+    </div>
 
-        <h2>インサートナット埋め込み</h2>
+    <div class="image-gallery">
 
-        <img
-            src="../../images/Page_Device_List/Device002/assembly/assembly08.jpg"
-            alt="インサートナット埋め込み"
-            class="insert-image"
-        >
+        <img src="../../images/Page_Device_List/Device002/assembly/assembly08.jpg"
+             alt="インサートナット埋め込み1">
+
+        <img src="../../images/Page_Device_List/Device002/assembly/assembly09.jpg"
+             alt="インサートナット埋め込み2">
 
     </div>
+
+
+    <!-- 筐体組み立て -->
+    <div class="section-title">
+        筐体組み立て
+    </div>
+
+    <div class="video-area">
+
+        <video controls
+               preload="metadata"
+               playsinline>
+
+            <source src="../../images/Page_Device_List/Device002/assembly/assembly.mp4"
+                    type="video/mp4">
+
+            お使いのブラウザは動画再生に対応していません。
+
+        </video>
+
+    </div>
+
 
     <!-- 戻る -->
     <div class="back-area">
-        <a href="Device002.html" class="back-button">戻る</a>
+
+        <a href="Device002.html"
+           class="back-button">
+            戻る
+        </a>
+
     </div>
 
 </div>
+
+
+<!-- 画像拡大表示 -->
+<div class="lightbox" id="lightbox">
+
+    <button class="close-button"
+            id="closeButton"
+            aria-label="閉じる">
+        ×
+    </button>
+
+    <img id="lightboxImage"
+         src=""
+         alt="拡大画像">
+
+</div>
+
+
+<script>
+
+// 画像拡大機能
+const images = document.querySelectorAll(
+    '.step-image, .image-gallery img'
+);
+
+const lightbox = document.getElementById('lightbox');
+
+const lightboxImage =
+    document.getElementById('lightboxImage');
+
+const closeButton =
+    document.getElementById('closeButton');
+
+
+// 画像をクリックしたとき
+images.forEach(img => {
+
+    img.addEventListener('click', () => {
+
+        lightboxImage.src = img.src;
+
+        lightbox.classList.add('active');
+
+    });
+
+});
+
+
+// 閉じるボタン
+function closeLightbox() {
+
+    lightbox.classList.remove('active');
+
+    lightboxImage.src = '';
+
+}
+
+closeButton.addEventListener('click', closeLightbox);
+
+
+// 背景をクリックして閉じる
+lightbox.addEventListener('click', event => {
+
+    if (event.target === lightbox) {
+
+        closeLightbox();
+
+    }
+
+});
+
+
+// ESCキーで閉じる
+document.addEventListener('keydown', event => {
+
+    if (event.key === 'Escape') {
+
+        closeLightbox();
+
+    }
+
+});
+
+</script>
 
 </body>
 </html>
