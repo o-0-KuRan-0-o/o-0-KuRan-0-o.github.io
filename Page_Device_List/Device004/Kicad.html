@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kicadデータ</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #000;
+    color: #fff;
+    font-family: "Noto Sans JP", "Yu Gothic", sans-serif;
+    min-height: 100vh;
+    overflow: hidden;
+}
+
+/* 全体 */
+.container {
+    width: 100%;
+    max-width: 1000px;
+    height: 100vh;
+    margin: 0 auto;
+    padding: 35px 6%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* タイトル */
+.title {
+    width: 82%;
+    border: 5px solid #fff;
+    border-radius: 20px;
+    text-align: center;
+    padding: 25px 10px;
+    font-size: clamp(36px, 9vw, 100px);
+    font-weight: normal;
+    margin-bottom: auto;
+}
+
+/* ダウンロードリンク */
+.download-area {
+    width: 65%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 55px;
+}
+
+.download-link {
+    display: block;
+    width: 100%;
+    border: 5px solid #fff;
+    border-radius: 18px;
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    font-family: serif;
+    font-size: clamp(25px, 5vw, 55px);
+    font-weight: bold;
+    padding: 8px 5px;
+    line-height: 1.3;
+    transition: 0.2s;
+}
+
+.download-link:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* 対応バージョン */
+.version {
+    font-size: clamp(16px, 3vw, 36px);
+    margin-bottom: 35px;
+    text-align: center;
+}
+
+/* ファイル一覧 */
+.file-list {
+    width: 100%;
+    height: 38vh;
+    min-height: 150px;
+    max-height: 450px;
+    border: 5px solid #fff;
+    border-radius: 20px;
+    padding: 25px 30px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-bottom: 30px;
+}
+
+/* スクロールバー */
+.file-list::-webkit-scrollbar {
+    width: 10px;
+}
+
+.file-list::-webkit-scrollbar-track {
+    background: #111;
+    border-radius: 10px;
+}
+
+.file-list::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.file-list::-webkit-scrollbar-thumb:hover {
+    background: #fff;
+}
+
+/* ファイルリンク */
+.file-link {
+    display: block;
+    color: #fff;
+    text-decoration: none;
+    font-family: serif;
+    font-size: clamp(25px, 5vw, 48px);
+    font-weight: bold;
+    line-height: 1.28;
+    transition: 0.2s;
+}
+
+.file-link:hover {
+    color: #aaa;
+}
+
+/* 戻るボタン */
+.back-button {
+    display: block;
+    width: 38%;
+    max-width: 350px;
+    min-width: 160px;
+    border: 5px solid #fff;
+    border-radius: 18px;
+    color: #fff;
+    text-decoration: none;
+    text-align: center;
+    font-size: clamp(35px, 7vw, 75px);
+    padding: 12px 10px;
+    margin-top: auto;
+    transition: 0.2s;
+}
+
+.back-button:hover {
+    background: #fff;
+    color: #000;
+}
+
+/* スマートフォン */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 6%;
+    }
+
+    .title {
+        width: 90%;
+        border-width: 4px;
+        border-radius: 16px;
+        padding: 20px 5px;
+    }
+
+    .download-area {
+        width: 72%;
+        margin-bottom: 35px;
+        gap: 8px;
+    }
+
+    .download-link {
+        border-width: 4px;
+        border-radius: 14px;
+    }
+
+    .version {
+        margin-bottom: 20px;
+    }
+
+    .file-list {
+        height: 38vh;
+        padding: 15px 20px;
+        border-width: 4px;
+        border-radius: 16px;
+        margin-bottom: 20px;
+    }
+
+    .back-button {
+        border-width: 4px;
+        border-radius: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- タイトル -->
+    <div class="title">
+        Kicadデータ
+    </div>
+
+    <!-- ダウンロードリンク -->
+    <div class="download-area">
+
+        <a href="files/Kicad/Symbols.zip"
+           class="download-link" download>
+            シンボル
+        </a>
+
+        <a href="files/Kicad/Footprints.zip"
+           class="download-link" download>
+            フットプリント
+        </a>
+
+    </div>
+
+    <!-- 対応バージョン -->
+    <div class="version">
+        Kicad10.0以降に対応
+    </div>
+
+    <!-- ファイル一覧 -->
+    <div class="file-list">
+
+        <a>BC-0302 金属電池基板取付用ターミナルクリップ 単3用</a></br>
+        <a>CMI6243 静音マイクロスイッチ</a></br>
+        <a>CMI6273 静音マイクロスイッチ</a></br>
+        <a>CMI6295 静音マイクロスイッチ</a></br>
+        <a>XBOX_POT_TRIGAR Xbox 可変抵抗器</a></br>
+    </div>
+
+    <!-- 戻る -->
+    <a href="../Distribute.html"
+       class="back-button">
+        戻る
+    </a>
+
+</div>
+
+</body>
+</html>
